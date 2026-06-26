@@ -1,0 +1,82 @@
+<%- include('header') %>
+
+<div class="container">
+    <h1 class="title">Tree Shop Management</h1>
+
+    <% if (error) { %>
+        <div class="error-msg"><%= error %></div>
+    <% } %>
+
+    <div class="layout-grid">
+        <!-- Form nhập thông tin dữ liệu đầu vào -->
+        <div class="card form-container">
+            <h2>Add New Tree</h2>
+            <form action="/add-tree" method="POST">
+                <div class="form-control">
+                    <label for="treename">Tree Name <span class="req">*</span></label>
+                    <input type="text" id="treename" name="treename" placeholder="Ví dụ: Phong Lan">
+                </div>
+
+                <div class="form-control">
+                    <label for="description">Description <span class="req">*</span></label>
+                    <textarea id="description" name="description" rows="4" placeholder="Nhập nội dung mô tả..."></textarea>
+                </div>
+
+                <div class="form-control">
+                    <label for="image">Image File Name</label>
+                    <div class="file-input-wrapper">
+                        <input type="text" id="image" name="image" placeholder="phonglan.png">
+                        <button type="button" class="btn btn-browser">Browser</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+                    <form action="/reset" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn làm sạch toàn bộ dữ liệu không?')">
+                        <button type="submit" class="btn btn-danger">Reset</button>
+                    </form>
+                </div>
+        </div>
+
+        <!-- Bảng danh sách kết quả hiển thị lấy từ database -->
+        <div class="card table-container">
+            <h2>Available Trees (<%= trees.length %>)</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 8%">Id</th>
+                        <th style="width: 20%">Name</th>
+                        <th style="width: 20%">Image</th>
+                        <th style="width: 42%">Description</th>
+                        <th style="width: 10%">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (trees.length === 0) { %>
+                        <tr>
+                            <td colspan="5" class="empty-row">Hiện tại chưa có dữ liệu cây xanh nào được ghi nhận.</td>
+                        </tr>
+                    <% } else { %>
+                        <% trees.forEach((tree, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td class="text-bold"><%= tree.treename %></td>
+                                <td>
+                                    <img src="/images/<%= tree.image %>" class="img-thumb" onerror="this.src='https://via.placeholder.com/80?text=Tree'">
+                                </td>
+                                <td class="text-muted"><%= tree.description %></td>
+                                <td>
+                                    <span class="icon-btn" title="Sửa">✏️</span>
+                                    <span class="icon-btn" title="Xóa">🗑️</span>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('footer') %>

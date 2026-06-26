@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # Cấu hình container chạy MongoDB ảo
+  mongodb:
+    image: mongo:latest
+    container_name: treeshop_mongodb
+    ports:
+      - "2717:27017" # Đổi cổng ngoài thành 2717 để tránh xung đột nếu máy gốc có sẵn mongo
+    volumes:
+      - mongo_data:/data/db
+
+  # Cấu hình container chạy Web Node.js MVC của bạn
+  web:
+    build: .
+    container_name: treeshop_web_app
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/TreeShop # Đường dẫn kết nối nội bộ giữa 2 container
+    depends_on:
+      - mongodb # Yêu cầu database phải bật xong thì web mới chạy
+
+volumes:
+  mongo_data:
